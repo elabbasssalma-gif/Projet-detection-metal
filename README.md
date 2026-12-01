@@ -28,3 +28,4 @@ Ce site présente l'étude théorique, les résultats numériques, les graphique
 | Cuivre ($\sigma = 5{,}8 \times 10^7\ \text{S/m}$) | $99{,}99\%$ | $99{,}98\%$ | $99{,}97\%$ | Métal |
 
 ## Installation et déploiement (GitHub Pages)
+https://elabbasssalma-gif.github.io/Projet-detection-metal/
