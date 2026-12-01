@@ -1,12 +1,11 @@
 # Mini-projet : Détection de matériaux métalliques par analyse des coefficients de Fresnel
-**Réaliser par :** EL ABBASS SALMA & ISBAI MOHAMED & HAMADI MERYEM  
-**Encadrer par :** Mr.ELMAMOUNI
+**Réaliser par :** EL ABBASS SALMA & ISBAI MOHAMED & HAMADI MERYEM                                 
+**Encadrer par :** Mr.ELMAMOUNI                                                                                             
 **Formation :** Cycle Ingénieur, Génie des Télécommunications (GSR1)  
 **Établissement :** ENSA Tanger  
 **Module :** Propagation des ondes électromagnétiques  
 
----
-## 1.Contexte et objectif
+## 1. Contexte et objectif
 
 Développer un programme numérique permettant de distinguer un matériau métallique d’un matériau diélectrique à partir de sa réponse électromagnétique en réflexion.
 
@@ -63,7 +62,7 @@ L’algorithme devra utiliser les coefficients de réflexion calculés et un seu
 
 Tester le détecteur sur les cinq matériaux étudiés, puis introduire un bruit de mesure simulé pour évaluer la robustesse de la classification.
 
-**1. Résultats à fournir**
+**Résultats à fournir**
 
 * Courbes de réflexion en fonction de l’angle et de la fréquence.
 * Comparaison des polarisations TE et TM.
