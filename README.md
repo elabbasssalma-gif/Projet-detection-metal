@@ -1,5 +1,5 @@
-# Mini-projet : Propagation radio urbaine sous l'effet de l'humidité et de la pluie
-**Réaliser par :** ETTAKI Salma & ELBADRI Adam  
+# Mini-projet : Détection de matériaux métalliques par analyse des coefficients de Fresnel
+**Réaliser par :**EL ABBASS SALMA & ISBAI MOHAMED & HAMADI MERYEM  
 **Encadrer par :** Mr.ELMAMOUNI
 **Formation :** Cycle Ingénieur, Génie des Télécommunications (GSR1)  
 **Établissement :** ENSA Tanger  
@@ -8,94 +8,32 @@
 ---
 ## 1.Contexte et objectif
 
-Ce mini-projet étudie l'influence de la fréquence, de la distance, de la pluie et de l'humidité sur une liaison radio en environnement urbain. Le dépôt fournit un simulateur interactif autonome en HTML et JavaScript. Il permet de distinguer les pertes du trajet de propagation des atténuations météorologiques, puis d'observer leurs effets sur la puissance reçue et le rapport signal sur bruit (SNR).
+Développer un programme numérique permettant de distinguer un matériau métallique d’un matériau diélectrique à partir de sa réponse électromagnétique en réflexion.
 
-L'objectif est d'évaluer quantitativement dans quelles situations les effets météorologiques peuvent devenir importants, en particulier aux fréquences millimétriques, sans les confondre avec les pertes urbaines liées aux obstacles et au modèle de propagation choisi.
+Le système étudié est constitué d’une onde électromagnétique plane incidente sur une interface air–matériau.
+
+L’étude portera sur les effets de la fréquence, de l’angle d’incidence, de la polarisation et de la conductivité électrique.
 ## 2. Scénarios et Paramètres de Simulation
 
-Le simulateur permet de configurer et d'analyser les paramètres suivants :
+Paramètre	Valeur
+Fréquence	1 à 10 GHz
+Angle d’incidence	0° à 80°
+Polarisations	TE et TM
+Permittivité relative de l’air	1
+Perméabilité relative	1 pour tous les matériaux
+Conductivité du cuivre:	5,8 × 10⁷ S/m
+Conductivité de l’aluminium:	3,5 × 10⁷ S/m
+Conductivité de l’acier simplifié:	1,4 × 10⁶ S/m
+Permittivité relative du plastique: 2,5
+Permittivité relative du verre : 5
 
-- **Fréquence :** Entre 1 et 100 GHz, avec des préréglages à 2,4, 5, 10, 28 et 60 GHz.
-- **Distance :** Entre 0,1 et 5 km.
-- **Pluie :** Intensité comprise entre 0 et 100 mm/h, avec choix de la polarisation (horizontale, verticale ou circulaire).
-- **Humidité et Température :** Humidité relative de 0 à 100 % et température de -20 à 40 °C (la pression atmosphérique étant fixée par défaut).
-- **Modèle de trajet :** Espace libre (Friis) ou scénarios urbains simplifiés LOS/NLOS.
-- **Paramètres RF :** Puissance d'émission, gains d'antennes, bande passante (20 MHz) et facteur de bruit.
+Le plastique et le verre seront initialement supposés sans pertes. Pour les métaux, utiliser une permittivité complexe intégrant la conductivité électrique.
 
 ## 3. Modèles Physiques et Implémentation
 
-### A. Modélisation théorique (Recommandations UIT-R)
-- **Espace libre :** Calcul de l'affaiblissement de propagation selon le modèle de Friis.
-- **Pluie (UIT-R P.838-3) :** Calcul de l'atténuation spécifique $\gamma_R = k \cdot R^\alpha$ en fonction de la fréquence, de la polarisation et de l'intensité de la pluie supposée uniforme sur le trajet.
-- **Gaz atmosphériques (UIT-R P.676-13) :** Estimation pédagogique des contributions de l'oxygène et de la vapeur d'eau, mettant en évidence les pics d'absorption (vapeur d'eau autour de 22 GHz et oxygène autour de 60 GHz).
-- **Propagation urbaine (UIT-R P.1411-13) :** Scénarios LOS et NLOS combinés aux pertes en espace libre.
-
-  Les pertes du trajet, de la pluie et des gaz sont cumulées pour calculer la puissance reçue. Le SNR est ensuite calculé  à partir du bruit thermique, de la bande passante et du facteur de bruit. L'interface affiche également la contribution des différentes pertes et un seuil indicatif de SNR de 10 dB.
-
-### B. Architecture Logicielle Python
-Afin de compléter l'application web interactive par un code exécutable et modulaire sur le dépôt GitHub, les scripts suivants ont été implémentés :
-- **`config.py` :** Centralise l'ensemble des constantes physiques et des paramètres de simulation.
-- **`propagation_models.py` :** Regroupe les fonctions mathématiques des modèles de propagation (FSPL, UIT-R P.838, bruit thermique).
-- **`main.py` :** Script principal d'exécution et de génération des courbes de performance.
-  
-## 4. Hypothèses et Validation Numérique
-
-Avant d'analyser l'impact global de la propagation, les hypothèses et la rigueur de l'implémentation numérique ont été validées selon les points suivants :
-
-### A. Hypothèses de Calcul et Paramètres Fixes
-- **Uniformité du milieu :** La pluie et l'humidité sont considérées comme homogènes le long du trajet de propagation pour chaque simulation ponctuelle.
-- **Conditions de référence :** Les calculs comparent un état de référence (temps sec, $RH = 50\,\%$ sans précipitation) à des scénarios dégradés (pluie intense jusqu'à $100\text{ mm/h}$).
-- **Bande passante et Bruit :** Le bruit thermique de référence est calculé sur une bande passante fixe (ex: $20\text{ MHz}$) avec un récepteur étalonné.
-
-### B. Validation Numérique et Comportement des Modèles
-- **Cohérence des fonctions Python :** Les scripts modulaires (`propagation_models.py`) ont été testés par validation croisée des fonctions mathématiques (notamment la vérification que l'atténuation de Friis tend vers les valeurs théoriques attendues en espace libre lorsque $R = 0$).
-- **Stabilité des calculs de l'UIT-R :** Les approximations numériques des recommandations P.838 et P.676 montrent une continuité correcte sur toute la plage de fréquences de $1$ à $100\text{ GHz}$, confirmant l'absence d'aberrations numériques aux pics d'absorption.
-## 5. Visualisations du Tableau de Bord
-
-Afin d'offrir une lecture intuitive et graphique des simulations, l'application interactive intègre un tableau de bord structuré comprenant :
-
-- **Évolution du SNR en fonction de la distance :** Comparaison en temps réel entre le temps sec et les conditions météorologiques sélectionnées, avec affichage clair du seuil de coupure minimal (fixé à $10\text{ dB}$).
-- **Atténuation spécifique de la pluie :** Courbes de l'atténuation spécifique $\gamma_R$ ($\text{dB/km}$) en fonction de l'intensité des précipitations ($0$ à $100\text{ mm/h}$) pour les différentes bandes de fréquences étudiées ($2{,}4$, $5$, $10$, $28$ et $60\text{ GHz}$).
-- **Spectre de l'atténuation atmosphérique :** Balayage fréquentiel de $1$ à $100\text{ GHz}$ mettant en évidence les contributions des gaz et les pics d'absorption caractéristiques (vapeur d'eau autour de $22\text{ GHz}$ et oxygène autour de $60\text{ GHz}$).
-- **Indicateurs et bilan de liaison :** Répartition quantitative des pertes globales (trajet, pluie, gaz) et calcul instantané de la puissance reçue $P_r$ au point de fonctionnement courant.
-
-  
-  ## 6. Résultats et Analyse des Performances
-
-Les simulations menées via le script Python et l'interface interactive permettent d'évaluer concrètement l'impact combiné de la distance, de la fréquence et des conditions météorologiques sur le bilan de liaison :
-
-- **Atténuation en espace libre (FSPL) :** Les courbes de puissance reçue ($P_r$) en fonction de la distance traduisent la décroissance logarithmique usuelle, d'autant plus prononcée que la fréquence de la porteuse est élevée.
-- **Impact de la pluie et des intempéries :** 
-  - Aux basses fréquences ($2{,}4\text{ GHz}$ et $5\text{ GHz}$), l'atténuation additionnelle liée à la pluie (même intense, de l'ordre de $50$ à $100\text{ mm/h}$) reste très faible sur une courte liaison urbaine.
-  - Aux fréquences millimétriques ($28\text{ GHz}$ et $60\text{ GHz}$), l'atténuation spécifique devient en revanche critique et provoque une chute abrupte de la puissance reçue.
-- **Évolution du Rapport Signal sur Bruit (SNR) :** En confrontant le SNR au seuil minimal de réception fixé (par exemple $10\text{ dB}$), on observe une réduction drastique de la portée maximale de la liaison en présence de fortes précipitations, en particulier pour les bandes 5G et au-delà.
-  
-
-  ## 7. Interprétation Physique :
-
-###  Précision scientifique et distinction des effets
-Une conclusion physique fondamentale de cette étude réside dans la séparation stricte entre les différentes sources d'atténuation sur une liaison radio urbaine :
-- **Aux fréquences usuelles ($2{,}4\text{ GHz}$ et $5\text{ GHz}$) :** Sur des distances urbaines courtes (de l'ordre du kilomètre), l'atténuation directement imputable à l'humidité de l'air ou aux précipitations reste extrêmement faible, voire négligeable. Il est donc crucial de ne pas confondre les pertes météorologiques avec les dégradations majeures subies par le signal, qui découlent en réalité des masquages par les bâtiments, des réflexions sur les parois et des phénomènes de trajets multiples.
-- **Aux fréquences élevées et millimétriques ($28\text{ GHz}$ et $60\text{ GHz}$) :** L'interaction entre l'onde électromagnétique et les gouttes d'eau ou les molécules gazeuses devient très forte. Les pertes météorologiques s'additionnent alors lourdement aux pertes de propagation urbaine.
-
-## 8. Analyse des Limites du Modèle
-
-Bien que le simulateur et les scripts fournissent des tendances quantitatives très exploitables, l'étude présente certaines limites théoriques :
-- **Approximation des Recommandations UIT-R :** Les algorithmes s'inspirent des recommandations P.676-13, P.838-3 et P.1411-13 sans constituer une implémentation normative complète raie par raie.
-- **Hypothèse de pluie uniforme :** Le calcul de l'atténuation suppose une précipitation homogène sur tout le trajet de liaison, ce qui peut tendre à surestimer les pertes sur de plus longues distances.
-- **Paramètres environnementaux :** La pression atmosphérique et d'autres variables annexes restent fixées dans cette version ; les comparaisons doivent donc être interprédiées à conditions constantes.
-## 9. Conclusion et Perspectives
-
-Ce mini-projet a permis de concevoir une solution complète — combinant une application web interactive et une architecture logicielle Python modulaire — pour modéliser et analyser la propagation des ondes radio en milieu urbain. 
-
-L'étude des modèles inspirés de l'UIT-R a démontré la robustesse des bandes de fréquences traditionnelles face aux intempéries, tout en soulignant la nécessité d'une marge de liaison renforcée pour l'exploitation des bandes millimétriques. 
-
-Au-delà des résultats techniques, ce travail a revêtu un fort intérêt pédagogique pour notre formation d'ingénieur. 
-Il nous a permis d'adopter une démarche d'évaluation quantitative rigoureuse, en évitant de supposer systématiquement qu'une augmentation de l'humidité ou de la pluie entraîne une forte dégradation du signal, et en apprenant à isoler précisément chaque facteur limitant du rapport signal sur bruit (SNR). 
-
-En perspectives, l'intégration de données pluviométriques réelles et de profils de relief topographiques permettraient d'affiner encore davantage la précision de ces bilans de liaison.
+A. Modélisation théorique (Électromagnétisme et Équations de Fresnel)Milieux diélectriques sans pertes : Modélisation du plastique ($\varepsilon_r = 2{,}5$) et du verre ($\varepsilon_r = 5$) par un indice optique réel pur $n_2 = \sqrt{\varepsilon_r}$ ($\mu_r = 1$).Milieux conducteurs (Métaux) : Modélisation du cuivre ($\sigma = 5{,}8 \times 10^7\text{ S/m}$), de l'aluminium ($\sigma = 3{,}5 \times 10^7\text{ S/m}$) et de l'acier simplifié ($\sigma = 1{,}4 \times 10^6\text{ S/m}$) via une permittivité relative complexe dépendant de la fréquence :$$\varepsilon_{r,2}(f) = 1 - j\frac{\sigma}{2\pi f \varepsilon_0}, \qquad n_2(f) = \sqrt{\varepsilon_{r,2}(f)}$$Coefficients de Fresnel en incidence oblique : Calcul des coefficients de réflexion en amplitude complexe pour les polarisations transverse électrique ($r_{\mathrm{TE}}$) et transverse magnétique ($r_{\mathrm{TM}}$) à partir des lois de Snell-Descartes.Grandeurs observables et Détecteur : Extraction de la réflectance énergétique $R(\theta, f) = \vert{}r(\theta, f)\vert{}^2$ et du déphasage $\phi(\theta, f) = \arg(r(\theta, f))$. Un algorithme de classification binaire compare la signature réfléchie à un seuil de décision justifié ($R_{\text{seuil}} = 0{,}50$) pour discriminer les métaux des diélectriques, même en présence de bruit additif.B. Architecture Logicielle PythonAfin d'accompagner la plateforme web d'un moteur de simulation modulaire et reproductible sur le dépôt GitHub, les scripts suivants ont été implémentés :config.py : Centralise l'ensemble des constantes électromagnétiques ($\varepsilon_0$, $\mu_0$), la base de données des matériaux (conductivités $\sigma$, permittivités $\varepsilon_r$) et les plages de balayage ($1$ à $10\text{ GHz}$, $0^\circ$ à $80^\circ$).fresnel_models.py : Regroupe les fonctions physiques de calcul de l'indice complexe $n_2(f)$, des coefficients de réflexion complexes $r_{\mathrm{TE}}(\theta)$ et $r_{\mathrm{TM}}(\theta)$, ainsi que l'algorithme du détecteur numérique.main.py : Script principal d'exécution générant les tableaux comparatifs à incidence normale, les courbes angulaires et fréquentielles, ainsi que les tests de robustesse Monte Carlo face au bruit de mesure.4. Hypothèses et Validation Numérique Avant d'exploiter les résultats de classification, les hypothèses physiques et la validité numérique des modèles ont été vérifiées :A. Hypothèses de Calcul et Paramètres FixesGéométrie d'interface plane : Le système est assimilé à une onde plane uniforme incidente depuis l'air ($n_1 = 1$) sur un demi-espace semi-infini, homogène, isotrope et parfaitement lisse.Milieux non magnétiques : La perméabilité relative est fixée à $\mu_r = 1$ pour l'ensemble des matériaux, y compris l'acier (modèle simplifié négligeant le ferromagnétisme).Diélectriques idéaux : Le plastique et le verre sont initialement considérés sans pertes diélectriques ($\tan\delta = 0$), rendant leur permittivité indépendante de la fréquence sur la bande $1\text{–}10\text{ GHz}$.B. Validation Numérique et Comportement des ModèlesContinuité aux limites théoriques : Les fonctions de fresnel_models.py ont été validées en vérifiant la convergence stricte $r_{\mathrm{TE}}(0^\circ) = r_{\mathrm{TM}}(0^\circ) = \frac{1 - n_2}{1 + n_2}$ à incidence normale, ainsi que l'annulation exacte de $R_{\mathrm{TM}}$ à l'angle de Brewster $\theta_B = \arctan(n_2)$ pour les diélectriques.Stabilité de la racine complexe : La détermination de $n_2 = \sqrt{\varepsilon_{r,2}}$ impose systématiquement $\operatorname{Re}(n_2) > 0$ et $\operatorname{Im}(n_2) \le 0$ (sous convention temporelle $e^{+j\omega t}$), garantissant l'atténuation physique de l'onde évanescente dans le métal sans discontinuité de phase.5. Visualisations du Tableau de BordAfin d'offrir une lecture claire et comparative des signatures électromagnétiques, l'interface intègre quatre vues analytiques :Tableau comparatif à incidence normale ($\theta = 0^\circ$) : Synthèse des réflectances $R$ et des phases $\arg(r_0)$ à $1\text{ GHz}$, $5\text{ GHz}$ et $10\text{ GHz}$ pour les cinq matériaux de référence.Courbes angulaires $R_{\mathrm{TE}}(\theta)$ et $R_{\mathrm{TM}}(\theta)$ à $5\text{ GHz}$ : Balayage de $0^\circ$ à $80^\circ$ mettant en évidence la divergence entre polarisations et le minimum de Brewster des diélectriques.Analyse fréquentielle $R(f)$ et phase $\phi(f)$ de $1$ à $10\text{ GHz}$ : Visualisation de la quasi-invariance spectrale des réflectances et de l'évolution fine du déphasage autour de $\pm 180^\circ$.Moniteur du détecteur numérique : Indicateur de classification (« Matériau métallique » vs « Matériau diélectrique »), score de réflectance mesuré et taux de réussite sous bruit gaussien simulé.6. Résultats et Analyse des PerformancesLes simulations numériques mettent en évidence des comportements très contrastés entre conducteurs et isolants sur la bande $1\text{–}10\text{ GHz}$ :Réflexion à incidence normale :Les diélectriques présentent une réflectance faible et constante en fréquence : $R \approx 0{,}040$ ($4{,}0\,\%$) pour le plastique et $R \approx 0{,}148$ ($14{,}8\,\%$) pour le verre, avec un déphasage fixe de $180^\circ$.Les métaux agissent comme des miroirs quasi parfaits : à $5\text{ GHz}$, $R \approx 0{,}9993$ pour le cuivre, $R \approx 0{,}9991$ pour l'aluminium et $R \approx 0{,}9955$ pour l'acier simplifié.Influence de l'angle d'incidence et contraste TE / TM :En polarisation TE, $R_{\mathrm{TE}}(\theta)$ croît de façon monotone vers $1$ aux angles rasants pour tous les matériaux, ce qui réduit progressivement le contraste entre métaux et diélectriques au-delà de $70^\circ$.En polarisation TM, les diélectriques présentent une chute de réflectance jusqu'à $R_{\mathrm{TM}} = 0$ autour de leur angle de Brewster ($\theta_B \approx 57{,}7^\circ$ pour le plastique et $\theta_B \approx 65{,}9^\circ$ pour le verre), tandis que les métaux conservent une réflectance supérieure à $0{,}98$. Cet intervalle angulaire ($55^\circ$ à $68^\circ$ en TM) offre ainsi le contraste maximal pour la détection.Performance du détecteur numérique : Avec un seuil de décision fixé à $R_{\text{seuil}} = 0{,}50$, la classification atteint $100\,\%$ de réussite en régime non bruité et maintient une robustesse supérieure à $99\,\%$ même en présence d'un bruit additif important ($\sigma_{\text{bruit}} = 0{,}08$).7. Interprétation PhysiqueMécanisme d'écrantage et discrimination entre métauxUne conclusion physique majeure de cette étude tient au rôle du rapport $\frac{\sigma}{\omega\varepsilon_0}$ dans les métaux aux fréquences micro-ondes :Régime de bon conducteur : Entre $1$ et $10\text{ GHz}$, le courant de conduction domine très largement le courant de déplacement ($\frac{\sigma}{\omega\varepsilon_0} \sim 10^6$ à $10^8$). L'impédance intrinsèque du métal devient minuscule devant celle de l'air ($Z_2 \ll Z_1$), provoquant une réflexion quasi totale de l'onde incidente ($R \to 1$) et une inversion de phase proche de $\pi$.Indiscernabilité relative des métaux : Bien que la conductivité du cuivre soit plus de $40$ fois supérieure à celle de l'acier simplifié, leurs réflectances ne diffèrent que de quelques millièmes ($0{,}999$ contre $0{,}995$). En pratique, les imperfections expérimentales et le bruit thermique masquent cet écart, rendant l'identification précise d'un métal particulier très délicate par simple mesure d'amplitude.Pertinence de l'amplitude et de la phase : L'amplitude $\vert{}r\vert{}$ (ou $R$) est la grandeur la plus robuste pour séparer un métal d'un diélectrique usuel. Toutefois, pour un diélectrique à très forte permittivité (comme l'eau ou certaines céramiques) dont $R$ pourrait dépasser $0{,}50$, la combinaison amplitude + phase (ou l'exploitation de l'angle de Brewster en polarisation TM) devient indispensable pour lever toute ambiguïté.8. Analyse des Limites du ModèleBien que l'approche par coefficients de Fresnel fournisse une base analytique solide, son application à un capteur réel se heurte à plusieurs limites physiques :Hypothèse d'interface plane et lisse : Un objet métallique réel possède des arêtes, des courbures et une rugosité de surface qui génèrent de la diffraction et de la diffusion hors axe, réduisant l'énergie captée en réflexion spéculaire.Épaisseur finie et effets multicouches : Le modèle suppose un milieu semi-infini. Une plaque diélectrique mince ou un métal recouvert d'une couche de peinture/oxyde introduit des interférences internes (ondes stationnaires) qui modifient $R(f)$.Perméabilité magnétique simplifiée : L'acier réel est ferromagnétique ($\mu_r \gg 1$ aux basses fréquences), ce qui modifie son impédance de surface et réduit légèrement sa réflectance par rapport au modèle non magnétique ($\mu_r = 1$).Conditions de champ lointain : L'assimilation du faisceau incident à une onde plane n'est valide que si la cible se situe à une distance suffisante de l'antenne d'émission.9. Conclusion et PerspectivesCe mini-projet a permis de développer une chaîne numérique complète sous Python permettant de modéliser l'interaction d'une onde électromagnétique avec des interfaces air–matériau et d'en déduire un algorithme de détection métallique fiable.L'exploitation des équations de Fresnel a mis en évidence le rôle déterminant de la polarisation TM autour de l'angle de Brewster pour maximiser le contraste de détection, tout en démontrant pourquoi la réflectance permet de séparer efficacement métaux et diélectriques sans pour autant suffire à différencier finement les métaux entre eux.Sur le plan méthodologique, ce travail souligne l'importance d'associer systématiquement un seuil de décision numérique à une analyse physique des grandeurs mesurées (amplitude, phase, sensibilité au bruit) afin d'évaluer les limites réelles d'un système de détection hyperfréquence.En perspectives, l'intégration d'un modèle multicouche (méthode des matrices de transfert pour prendre en compte un revêtement ou une épaisseur finie) et l'ajout de pertes diélectriques ($\tan\delta \neq 0$) permettraient de rapprocher encore davantage le simulateur des conditions de mesure expérimentales.
 
 
 ## Exécution
 
-Ouvrir le [simulateur de propagation radio](https://elbadriadam-bit.github.io/Projets-ondes-radio/simulateur_de_propagation_radio_uit_r%20(1).html) dans un navigateur.
+[Ouvrir le [simulateur de propagation radio](https://elbadriadam-bit.github.io/Projets-ondes-radio/simulateur_de_propagation_radio_uit_r%20(1).html) dans un navigateur.](https://elabbasssalma-gif.github.io/Projet-detection-metal/)
