@@ -72,4 +72,4 @@ Tester le détecteur sur les cinq matériaux étudiés, puis introduire un bruit
 
 ## Exécution
 
-[Ouvrir le [simulateur de propagation radio](https://elbadriadam-bit.github.io/Projets-ondes-radio/simulateur_de_propagation_radio_uit_r%20(1).html) dans un navigateur.](https://elabbasssalma-gif.github.io/Projet-detection-metal/)
+(https://elabbasssalma-gif.github.io/Projet-detection-metal/)
